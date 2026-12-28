@@ -161,7 +161,20 @@ Open `http://localhost:5173/login` in your browser.
 
 ## Application Screenshots
 
-No static screenshot files are currently stored in the repository. Once you run the app locally, you can capture screenshots of `/login`, `/dashboard`, `/translator`, `/learn`, and `/history` and add them to `docs/screenshots/`.
+### User Dashboard
+Overview of completed lessons, translation records, recent translations, and frequently used gestures.
+
+![SignConnect AI Dashboard](docs/screenshots/dashboard.png)
+
+### ISL Learning Module
+Interactive demo gesture lessons with English/Tamil meanings, step-by-step instructions, and completion tracking.
+
+![ISL Learning Module](docs/screenshots/learning-module.png)
+
+### Practice Mode
+Live webcam Practice Mode with MediaPipe hand tracking, target gesture prompts, and instant feedback.
+
+![Practice Mode](docs/screenshots/practice-mode.png)
 
 ---
 
