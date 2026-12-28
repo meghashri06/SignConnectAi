@@ -135,11 +135,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install google-auth requests
 ```
 
-Create `backend/.env` (see `.env.example`):
-```env
-GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
-DATABASE_URL=sqlite:///./signconnect_dev.db
-```
+Create `backend/.env` based on `.env.example` (with your local `DATABASE_URL=sqlite:///./signconnect_dev.db` and environment settings).
 
 Start the backend server:
 ```powershell
@@ -152,11 +148,7 @@ cd frontend
 npm install
 ```
 
-Create `frontend/.env`:
-```env
-VITE_API_BASE_URL=http://localhost:8000/api/v1
-VITE_GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
-```
+Create `frontend/.env` based on `.env.example` (with `VITE_API_BASE_URL=http://localhost:8000/api/v1`).
 
 Start the frontend dev server:
 ```powershell
@@ -164,15 +156,6 @@ npm run dev
 ```
 
 Open `http://localhost:5173/login` in your browser.
-
----
-
-## Google OAuth Configuration
-
-1. Go to [Google Cloud Console](https://console.cloud.google.com/) → **APIs & Services → Credentials**.
-2. Create an **OAuth client ID** (**Web application**).
-3. Add `http://localhost:5173` under **Authorized JavaScript origins** and **Authorized redirect URIs**.
-4. Copy the **Client ID** into `backend/.env` (`GOOGLE_CLIENT_ID`) and `frontend/.env` (`VITE_GOOGLE_CLIENT_ID`). Never commit `.env` files or client secrets.
 
 ---
 
