@@ -1,0 +1,52 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend / Mobile
+node_modules/
+dist/
+build/
+.vite/
+.expo/
+.expo-shared/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# AI Model & Datasets (large binary/media files)
+ai-model/datasets/raw/*
+!ai-model/datasets/raw/.gitkeep
+ai-model/datasets/processed/*
+!ai-model/datasets/processed/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
