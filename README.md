@@ -123,7 +123,7 @@ SignConnectAi/
 
 ### 1. Clone the Repository
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/meghashri06/SignConnectAi.git
 cd SignConnectAi
 ```
 
@@ -132,10 +132,7 @@ cd SignConnectAi
 cd backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install google-auth requests
 ```
-
-Create `backend/.env` based on `.env.example` (with your local `DATABASE_URL=sqlite:///./signconnect_dev.db` and environment settings).
 
 Start the backend server:
 ```powershell
@@ -147,8 +144,6 @@ Start the backend server:
 cd frontend
 npm install
 ```
-
-Create `frontend/.env` based on `.env.example` (with `VITE_API_BASE_URL=http://localhost:8000/api/v1`).
 
 Start the frontend dev server:
 ```powershell
