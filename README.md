@@ -1,25 +1,27 @@
-# SignConnect AI
+<div align="center">
 
-> **Breaking Communication Barriers Through AI-Powered Gesture Translation.**
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2563eb,100:4f46e5&height=200&section=header&text=SignConnect%20AI&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Breaking%20Communication%20Barriers%20Through%20AI-Powered%20Gesture%20Translation&descAlignY=58&descSize=16" width="100%" alt="SignConnect AI Banner" />
 
-SignConnect AI is a full-stack web application that detects hand gestures via webcam using MediaPipe Hand Landmarker, classifies 10 static demo gestures in real time, translates them into **English** and **Tamil** text with speech output, and provides an interactive **ISL Learning Module** and **User Dashboard** protected by **Google OAuth** and **JWT** authentication.
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Try_SignConnect_AI-blueviolet?style=for-the-badge)](https://signconnectai.netlify.app)
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5%2F7-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Python_3.10-009688?logo=fastapi&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks_Vision-007F8B)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5%2F7-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python_3.10-009688?style=flat-square&logo=fastapi&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks_Vision-007F8B?style=flat-square)
+
+</div>
 
 ---
 
 ## 🚀 Live Demo
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Try_SignConnect_AI-blueviolet?style=for-the-badge)](https://signconnectai.netlify.app)
+Explore **SignConnect AI** directly in your browser. **No login or registration required.**
 
-Explore SignConnect AI directly in your browser. No login or registration required.
+👉 **[Launch SignConnect AI](https://signconnectai.netlify.app)**
 
-### Try SignConnect AI
+### ✨ Try SignConnect AI
 - **Live Gesture Translator** — Real-time webcam hand tracking with 21 MediaPipe landmarks
 - **10 Gesture Recognition Classes** — Rule-based static gesture classification
 - **English and Tamil Translation** — Instant dual-language output
@@ -33,28 +35,15 @@ Explore SignConnect AI directly in your browser. No login or registration requir
 
 ---
 
-## About the Project
+## 💡 About the Project
 
 **Problem & Motivation:** Communication between sign-language users and non-signers often faces barriers in everyday interactions, especially across regional languages like Tamil.
 
-**Solution:** SignConnect AI provides an accessible browser-based interface where users can sign in with Google, perform hand gestures in front of their webcam, view 21-point hand landmark tracking, and receive instant English and Tamil translations with Text-to-Speech (TTS) output, sentence construction, and guided practice.
+**Solution:** SignConnect AI provides an accessible browser-based interface where users can open the app immediately, perform hand gestures in front of their webcam, view 21-point hand landmark tracking, and receive instant English and Tamil translations with Text-to-Speech (TTS) output, sentence construction, and guided practice.
 
 ---
 
-## Key Features
-
-- **Google Authentication:** Sign in with Google Identity Services (`@react`/GSI) verified on the FastAPI backend using `google-auth`, issuing JWT sessions.
-- **Protected User Routes:** `/dashboard`, `/translator`, `/learn`, `/history`, and `/profile` require authentication.
-- **Real-Time Webcam Hand Tracking:** Browser `getUserMedia` webcam preview with 21-point MediaPipe Hand Landmarker detection and mirrored canvas skeleton overlay.
-- **10 Demo Gesture Classifications:** Rule-based geometric classification with `GestureSmoother` (`Detecting` → `Stable` → `Unknown` states).
-- **English & Tamil Translation + TTS:** Instant English (`en-IN`) and Tamil (`ta-IN` with browser audio fallback) speech output, plus Pause, Resume, Stop, and Auto-Speak (`Auto: Off / EN / TA`) modes.
-- **Advanced Sentence Builder:** Appends recognized words in sequence with manual editing, `Backspace`, `Space`, `.`, `?`, `Copy`, `Save`, and `Clear Sentence`.
-- **ISL Learning Module & Practice Mode:** 10 interactive gesture lesson cards with `localStorage` progress tracking and a live webcam Practice Mode with score tracking.
-- **User Dashboard & Translation History:** Real-time `localStorage` metrics, recent translations, frequently used gestures, and per-user data isolation.
-
----
-
-## Supported Demo Gestures
+## 🖐️ Supported Demo Gestures
 
 > **Note:** These are initial **demo gesture mappings** for prototype demonstration and are **not** a validated, standardized Indian Sign Language (ISL) vocabulary.
 
@@ -73,20 +62,18 @@ Explore SignConnect AI directly in your browser. No login or registration requir
 
 ---
 
-## Technology Stack
+## 🛠️ Technology Stack
 
 - **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS 4, React Router DOM 7, Lucide React
 - **AI / Computer Vision:** `@mediapipe/tasks-vision` (MediaPipe Hand Landmarker, 21 3D hand landmarks)
 - **Speech:** Browser Web Speech API (`window.speechSynthesis`) with Tamil `HTMLAudioElement` fallback
 - **Backend:** Python 3.10, FastAPI, Uvicorn, SQLAlchemy, Pydantic Settings
-- **Authentication:** Google Identity Services (Frontend), `google-auth` + JWT (`python-jose` / `passlib`) (Backend)
 - **Database:** SQLite (`signconnect_dev.db` for local development) / PostgreSQL-ready SQLAlchemy configuration
 
 ---
 
-## System Architecture
+## 🏗️ System Architecture
 
-### Gesture Translation Pipeline
 ```mermaid
 flowchart LR
     A[User Webcam] --> B[React Frontend]
@@ -96,51 +83,75 @@ flowchart LR
     E --> F[Web Speech API / Audio Output]
 ```
 
-### Authentication Flow
-```mermaid
-flowchart LR
-    A[Google Sign-In] --> B[Google ID Token]
-    B --> C[FastAPI /api/v1/auth/google]
-    C --> D[google-auth Token Verification]
-    D --> E[JWT Session Token]
-    E --> F[Protected Dashboard & Routes]
-```
-
 ---
 
-## Project Folder Structure
+## 📁 Project Folder Structure
 
 ```text
 SignConnectAi/
 ├── backend/
 │   ├── app/
-│   │   ├── api/v1/          # auth.py, health.py, translations.py, users.py
+│   │   ├── api/v1/          # health.py, translations.py, users.py
 │   │   ├── core/            # config.py, security.py
 │   │   ├── db/              # base.py, session.py
 │   │   ├── models/          # user.py, translation.py, feedback.py
-│   │   ├── schemas/         # auth.py, user.py, translation.py
+│   │   ├── schemas/         # translation.py, user.py
 │   │   └── main.py
 │   ├── tests/               # test_api.py
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── components/      # AppShell, Navbar, ProtectedRoute, StatCard, EmptyState
-│   │   ├── context/         # AuthContext.tsx
-│   │   ├── pages/           # LoginPage, DashboardPage, LiveTranslatorPage, LearningPage, TranslationHistoryPage, etc.
+│   │   ├── components/      # AppShell, Navbar, StatCard, EmptyState
+│   │   ├── pages/           # LandingPage, DashboardPage, LiveTranslatorPage, LearningPage, TranslationHistoryPage, ProfilePage
 │   │   ├── types/           # index.ts
 │   │   └── utils/           # gestureClassifier.ts, translationHistory.ts, learningProgress.ts
 │   ├── tests/               # gestureClassifier.test.ts
 │   └── package.json
-├── docs/                    # Architecture, API, Database, Roadmap, Google Auth Setup
+├── docs/                    # Architecture, API, Database, Roadmap, Screenshots
 ├── .env.example
 ├── .gitignore
+├── netlify.toml
 └── README.md
 ```
 
 ---
 
+## ⚙️ Installation and Setup (Windows)
 
-## Application Screenshots
+### 1. Clone the Repository
+```powershell
+git clone https://github.com/meghashri06/SignConnectAi.git
+cd SignConnectAi
+```
+
+### 2. Backend Setup
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Start the backend server:
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+### 3. Frontend Setup
+```powershell
+cd frontend
+npm install
+```
+
+Start the frontend dev server:
+```powershell
+npm run dev
+```
+
+Open `http://localhost:5173/dashboard` in your browser.
+
+---
+
+## 📸 Application Screenshots
 
 ### User Dashboard
 Overview of completed lessons, translation records, recent translations, and frequently used gestures.
@@ -159,7 +170,7 @@ Live webcam Practice Mode with MediaPipe hand tracking, target gesture prompts, 
 
 ---
 
-## API Documentation
+## 📡 API Documentation
 
 When the backend is running, interactive Swagger docs are available at:
 - **Swagger UI:** `http://127.0.0.1:8000/docs`
@@ -167,15 +178,11 @@ When the backend is running, interactive Swagger docs are available at:
 
 Key endpoints:
 - `GET /api/v1/health` — Service health check
-- `POST /api/v1/auth/google` — Verify Google ID token & issue JWT
-- `POST /api/v1/auth/register` — Register email/password user
-- `POST /api/v1/auth/login` — Login email/password user
-- `GET /api/v1/auth/me` — Get current authenticated user
 - `GET /api/v1/translations`, `POST /api/v1/translations`, `DELETE /api/v1/translations/{id}` — Translation history endpoints
 
 ---
 
-## Testing
+## 🧪 Testing
 
 ### Automated Tests & Build
 - **Frontend Gesture Classifier Tests** (`node --test --experimental-strip-types tests/gestureClassifier.test.ts`): **13/13 passed**
@@ -183,11 +190,11 @@ Key endpoints:
 - **Frontend Production Build** (`npm run build`): **Passed** (`tsc -b && vite build`)
 
 ### Manual Browser Testing
-Live webcam hand tracking, Tamil/English speech playback, and Google Sign-In UI flows require manual testing in a browser with a webcam.
+Live webcam hand tracking and Tamil/English speech playback require manual testing in a browser with a webcam.
 
 ---
 
-## Future Improvements
+## 🚀 Future Improvements
 
 - Validated, standardized Indian Sign Language (ISL) dataset and LSTM/PyTorch model training.
 - Expanded dynamic (motion-based) gesture vocabulary.
@@ -197,7 +204,7 @@ Live webcam hand tracking, Tamil/English speech playback, and Google Sign-In UI 
 
 ---
 
-## Contribution, License & Acknowledgements
+## 🤝 Contribution, License & Acknowledgements
 
 - **Contributions:** Fork the repository, create a feature branch, run all frontend and backend tests, and open a pull request.
 - **License:** No `LICENSE` file is currently included in this repository. A license decision is required before formal open-source distribution.
