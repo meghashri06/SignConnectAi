@@ -13,6 +13,26 @@ SignConnect AI is a full-stack web application that detects hand gestures via we
 
 ---
 
+## 🚀 Live Demo
+
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Try_SignConnect_AI-blueviolet?style=for-the-badge)](https://signconnectai.netlify.app)
+
+Explore SignConnect AI directly in your browser. No login or registration required.
+
+### Try SignConnect AI
+- **Live Gesture Translator** — Real-time webcam hand tracking with 21 MediaPipe landmarks
+- **10 Gesture Recognition Classes** — Rule-based static gesture classification
+- **English and Tamil Translation** — Instant dual-language output
+- **English and Tamil Text-to-Speech** — Browser speech synthesis with Tamil audio fallback
+- **Continuous Gesture-to-Speech** — Auto-speak newly recognized gestures without repetition
+- **Advanced Sentence Builder** — Build, edit, punctuate, copy, and save sentences
+- **ISL Learning Module** — 10 interactive demo gesture lessons with progress tracking
+- **Practice Mode** — Live webcam practice with instant feedback and score tracking
+- **Translation History** — Searchable local history of recognized gestures and sentences
+- **Dashboard** — Real-time overview of translations, saved sentences, and learning progress
+
+---
+
 ## About the Project
 
 **Problem & Motivation:** Communication between sign-language users and non-signers often faces barriers in everyday interactions, especially across regional languages like Tamil.
