@@ -116,40 +116,8 @@ SignConnectAi/
 
 ---
 
-## ⚙️ Installation and Setup (Windows)
 
-### 1. Clone the Repository
-```powershell
-git clone https://github.com/meghashri06/SignConnectAi.git
-cd SignConnectAi
-```
 
-### 2. Backend Setup
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Start the backend server:
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
-```
-
-### 3. Frontend Setup
-```powershell
-cd frontend
-npm install
-```
-
-Start the frontend dev server:
-```powershell
-npm run dev
-```
-
-Open `http://localhost:5173/dashboard` in your browser.
-
----
 
 ## 📸 Application Screenshots
 
@@ -167,18 +135,6 @@ Interactive demo gesture lessons with English/Tamil meanings, step-by-step instr
 Live webcam Practice Mode with MediaPipe hand tracking, target gesture prompts, and instant feedback.
 
 ![Practice Mode](docs/screenshots/practice-mode.png)
-
----
-
-## 📡 API Documentation
-
-When the backend is running, interactive Swagger docs are available at:
-- **Swagger UI:** `http://127.0.0.1:8000/docs`
-- **ReDoc:** `http://127.0.0.1:8000/redoc`
-
-Key endpoints:
-- `GET /api/v1/health` — Service health check
-- `GET /api/v1/translations`, `POST /api/v1/translations`, `DELETE /api/v1/translations/{id}` — Translation history endpoints
 
 ---
 
