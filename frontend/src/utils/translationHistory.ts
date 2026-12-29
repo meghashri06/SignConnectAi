@@ -1,22 +1,14 @@
 import type { TranslationRecord } from '../types/index.ts';
 
-const BASE_STORAGE_KEY = 'signconnect_translation_history';
+const STORAGE_KEY = 'signconnect_translation_history';
 const MAX_HISTORY_ITEMS = 50;
-
-function getStorageKey(): string {
-  if (typeof window === 'undefined' || !window.localStorage) {
-    return BASE_STORAGE_KEY;
-  }
-  const userId = window.localStorage.getItem('signconnect_auth_user_id');
-  return userId ? `${BASE_STORAGE_KEY}_${userId}` : BASE_STORAGE_KEY;
-}
 
 export function getTranslationHistory(): TranslationRecord[] {
   if (typeof window === 'undefined' || !window.localStorage) {
     return [];
   }
   try {
-    const raw = window.localStorage.getItem(getStorageKey());
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as TranslationRecord[]) : [];
@@ -44,7 +36,7 @@ export function addTranslationHistory(
   const updated = [newRecord, ...existing].slice(0, MAX_HISTORY_ITEMS);
   if (typeof window !== 'undefined' && window.localStorage) {
     try {
-      window.localStorage.setItem(getStorageKey(), JSON.stringify(updated));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
     } catch {
       // Ignore storage quota errors
     }
@@ -54,6 +46,6 @@ export function addTranslationHistory(
 
 export function clearTranslationHistory(): void {
   if (typeof window !== 'undefined' && window.localStorage) {
-    window.localStorage.removeItem(getStorageKey());
+    window.localStorage.removeItem(STORAGE_KEY);
   }
 }

@@ -1,19 +1,11 @@
-const BASE_LEARNING_STORAGE_KEY = 'signconnect_learned_gestures';
-
-function getLearningStorageKey(): string {
-  if (typeof window === 'undefined' || !window.localStorage) {
-    return BASE_LEARNING_STORAGE_KEY;
-  }
-  const userId = window.localStorage.getItem('signconnect_auth_user_id');
-  return userId ? `${BASE_LEARNING_STORAGE_KEY}_${userId}` : BASE_LEARNING_STORAGE_KEY;
-}
+const LEARNING_STORAGE_KEY = 'signconnect_learned_gestures';
 
 export function getLearnedGestures(): string[] {
   if (typeof window === 'undefined' || !window.localStorage) {
     return [];
   }
   try {
-    const raw = window.localStorage.getItem(getLearningStorageKey());
+    const raw = window.localStorage.getItem(LEARNING_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as string[]) : [];
@@ -30,7 +22,7 @@ export function toggleLearnedGesture(gesture: string): string[] {
 
   if (typeof window !== 'undefined' && window.localStorage) {
     try {
-      window.localStorage.setItem(getLearningStorageKey(), JSON.stringify(updated));
+      window.localStorage.setItem(LEARNING_STORAGE_KEY, JSON.stringify(updated));
     } catch {
       // Ignore storage quota errors
     }
@@ -40,7 +32,7 @@ export function toggleLearnedGesture(gesture: string): string[] {
 
 export function resetLearningProgress(): string[] {
   if (typeof window !== 'undefined' && window.localStorage) {
-    window.localStorage.removeItem(getLearningStorageKey());
+    window.localStorage.removeItem(LEARNING_STORAGE_KEY);
   }
   return [];
 }
